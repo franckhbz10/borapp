@@ -1,0 +1,5 @@
+# Directorio reservado para datos
+
+Este archivo existe para mantener el directorio ``data/`` en control de
+versiones. Coloca el corpus ``dic_bora_castellano_rag2.json`` en esta
+carpeta antes de ejecutar el script de ingesta.

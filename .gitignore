@@ -1,0 +1,26 @@
+# Entornos virtuales de Python
+venv/
+.venv/
+
+# Dependencias de Node
+node_modules/
+
+# Cachés de Python
+__pycache__/
+.pytest_cache/
+
+# Artefactos de build
+dist/
+build/
+
+# Archivos temporales del sistema
+.DS_Store
+
+# Logs
+*.log
+
+# Paquetes comprimidos
+*.zip
+
+# Configuraciones locales
+.env

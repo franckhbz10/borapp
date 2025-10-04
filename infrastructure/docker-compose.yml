@@ -1,0 +1,43 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: borapp-db
+    environment:
+      POSTGRES_DB: borapp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../sql:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d borapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    image: python:3.12-slim
+    container_name: borapp-backend
+    working_dir: /app/backend
+    env_file:
+      - ../.env
+    environment:
+      TRANSFORMERS_OFFLINE: "0"
+    volumes:
+      - ..:/app
+      - ./data:/app/data 
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      bash -lc "
+      pip install --no-cache-dir -r requirements.txt &&
+      uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+      "
+    ports:
+      - "8000:8000"
+
+volumes:
+  db-data:
